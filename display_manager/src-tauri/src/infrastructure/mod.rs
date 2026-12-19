@@ -1,1 +1,1 @@
-// Infrastructure layer
+pub mod hyprland;
