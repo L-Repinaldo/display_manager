@@ -1,10 +1,7 @@
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-
-mod application;
-mod domain;
-//  error;
-mod infrastructure;
-
+pub mod application;
+pub mod domain;
+pub mod infrastructure;
 
 
 #[tauri::command]
