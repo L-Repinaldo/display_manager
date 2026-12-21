@@ -1,4 +1,3 @@
-
 use super::*;
 use crate::application::ports::display_backend::DisplayBackend;
 use crate::application::ports::display_backend::DisplayBackendError;
@@ -20,9 +19,7 @@ impl DisplayBackend for MockDisplayBackend {
         Ok(self.monitors.clone())
     }
 
-    fn get_configuration(
-        &self,
-    ) -> Result<DisplayConfiguration, DisplayBackendError> {
+    fn get_configuration(&self) -> Result<DisplayConfiguration, DisplayBackendError> {
         unimplemented!()
     }
 
@@ -83,8 +80,5 @@ fn should_propagate_backend_error() {
 
     let result = execute(&backend);
 
-    assert_eq!(
-        result,
-        Err(DisplayBackendError::new("Backend failure"))
-    );
+    assert_eq!(result, Err(DisplayBackendError::new("Backend failure")));
 }

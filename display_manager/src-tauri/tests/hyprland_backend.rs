@@ -1,4 +1,3 @@
-
 use std::collections::HashSet;
 use std::process::Command;
 
@@ -22,8 +21,7 @@ fn get_hyprland_monitor_ids() -> HashSet<String> {
     );
 
     let monitors: Vec<serde_json::Value> =
-        serde_json::from_slice(&output.stdout)
-            .expect("Failed to parse Hyprland monitor JSON");
+        serde_json::from_slice(&output.stdout).expect("Failed to parse Hyprland monitor JSON");
 
     monitors
         .iter()
@@ -41,13 +39,9 @@ fn get_hyprland_monitor_ids() -> HashSet<String> {
 fn should_list_monitors_from_hyprland() {
     let backend = create_backend();
 
-    let monitors = list_monitors::execute(&backend)
-        .expect("Failed to retrieve monitors");
+    let monitors = list_monitors::execute(&backend).expect("Failed to retrieve monitors");
 
-    assert!(
-        !monitors.is_empty(),
-        "Expected at least one monitor"
-    );
+    assert!(!monitors.is_empty(), "Expected at least one monitor");
 }
 
 #[test]
@@ -57,8 +51,7 @@ fn should_match_hyprland_monitor_count() {
 
     let expected_ids = get_hyprland_monitor_ids();
 
-    let monitors = list_monitors::execute(&backend)
-        .expect("Failed to retrieve monitors");
+    let monitors = list_monitors::execute(&backend).expect("Failed to retrieve monitors");
 
     assert_eq!(
         monitors.len(),
@@ -72,15 +65,12 @@ fn should_match_hyprland_monitor_count() {
 fn should_return_the_same_monitors_on_repeated_queries() {
     let backend = create_backend();
 
-    let first_query = list_monitors::execute(&backend)
-        .expect("First monitor query failed");
+    let first_query = list_monitors::execute(&backend).expect("First monitor query failed");
 
-    let second_query = list_monitors::execute(&backend)
-        .expect("Second monitor query failed");
+    let second_query = list_monitors::execute(&backend).expect("Second monitor query failed");
 
     assert_eq!(
-        first_query,
-        second_query,
+        first_query, second_query,
         "Monitor state changed between consecutive queries"
     );
 }
@@ -90,8 +80,5 @@ fn should_return_the_same_monitors_on_repeated_queries() {
 fn should_return_valid_hyprland_json() {
     let ids = get_hyprland_monitor_ids();
 
-    assert!(
-        !ids.is_empty(),
-        "Hyprland returned no monitor IDs"
-    );
+    assert!(!ids.is_empty(), "Hyprland returned no monitor IDs");
 }

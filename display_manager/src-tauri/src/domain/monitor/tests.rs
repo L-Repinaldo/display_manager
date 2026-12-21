@@ -22,16 +22,7 @@ fn should_create_valid_monitor() {
 
 #[test]
 fn should_reject_empty_id() {
-    let monitor = Monitor::new(
-        "".to_string(),
-        None,
-        true,
-        true,
-        None,
-        vec![],
-        None,
-        None,
-    );
+    let monitor = Monitor::new("".to_string(), None, true, true, None, vec![], None, None);
 
     assert_eq!(monitor, Err(MonitorError::InvalidID));
 }
@@ -49,12 +40,8 @@ fn should_reject_disconnected_enabled_monitor() {
         None,
     );
 
-    assert_eq!(
-        monitor,
-        Err(MonitorError::DisconnectedButEnabled)
-    );
+    assert_eq!(monitor, Err(MonitorError::DisconnectedButEnabled));
 }
-
 
 #[test]
 fn should_accept_missing_refresh_rate() {
@@ -177,7 +164,6 @@ fn should_reject_zero_scale() {
     assert_eq!(monitor, Err(MonitorError::InvalidScale));
 }
 
-
 #[test]
 fn should_reject_disconnected_monitor_with_resolution() {
     let resolution = Resolution::new(1920, 1080).unwrap();
@@ -193,10 +179,7 @@ fn should_reject_disconnected_monitor_with_resolution() {
         None,
     );
 
-    assert_eq!(
-        monitor,
-        Err(MonitorError::DisconnectedWithResolution)
-    );
+    assert_eq!(monitor, Err(MonitorError::DisconnectedWithResolution));
 }
 
 #[test]
@@ -214,10 +197,7 @@ fn should_reject_disabled_monitor_with_resolution() {
         None,
     );
 
-    assert_eq!(
-        monitor,
-        Err(MonitorError::DisabledWithResolution)
-    );
+    assert_eq!(monitor, Err(MonitorError::DisabledWithResolution));
 }
 
 #[test]
@@ -233,10 +213,7 @@ fn should_reject_enabled_monitor_without_resolution() {
         None,
     );
 
-    assert_eq!(
-        monitor,
-        Err(MonitorError::EnabledWithoutResolution)
-    );
+    assert_eq!(monitor, Err(MonitorError::EnabledWithoutResolution));
 }
 
 #[test]
@@ -255,10 +232,7 @@ fn should_reject_unavailable_resolution() {
         None,
     );
 
-    assert_eq!(
-        monitor,
-        Err(MonitorError::ResolutionNotAvailable)
-    );
+    assert_eq!(monitor, Err(MonitorError::ResolutionNotAvailable));
 }
 
 #[test]

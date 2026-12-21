@@ -23,13 +23,8 @@ fn should_create_valid_monitor_configuration() {
 
 #[test]
 fn should_reject_empty_monitor_id() {
-    let configuration = MonitorConfiguration::new(
-        "".to_string(),
-        true,
-        Some(valid_mode()),
-        Some(1.0),
-        None,
-    );
+    let configuration =
+        MonitorConfiguration::new("".to_string(), true, Some(valid_mode()), Some(1.0), None);
 
     assert_eq!(
         configuration,
@@ -39,13 +34,8 @@ fn should_reject_empty_monitor_id() {
 
 #[test]
 fn should_reject_enabled_without_mode() {
-    let configuration = MonitorConfiguration::new(
-        "HDMI-A-1".to_string(),
-        true,
-        None,
-        Some(1.0),
-        None,
-    );
+    let configuration =
+        MonitorConfiguration::new("HDMI-A-1".to_string(), true, None, Some(1.0), None);
 
     assert_eq!(
         configuration,
@@ -71,13 +61,8 @@ fn should_reject_disabled_with_mode() {
 
 #[test]
 fn should_accept_disabled_without_mode() {
-    let configuration = MonitorConfiguration::new(
-        "HDMI-A-1".to_string(),
-        false,
-        None,
-        Some(1.0),
-        None,
-    );
+    let configuration =
+        MonitorConfiguration::new("HDMI-A-1".to_string(), false, None, Some(1.0), None);
 
     assert!(configuration.is_ok());
 }
@@ -92,10 +77,7 @@ fn should_reject_zero_scale() {
         None,
     );
 
-    assert_eq!(
-        configuration,
-        Err(MonitorConfigurationError::InvalidScale)
-    );
+    assert_eq!(configuration, Err(MonitorConfigurationError::InvalidScale));
 }
 
 #[test]
@@ -108,10 +90,7 @@ fn should_reject_negative_scale() {
         None,
     );
 
-    assert_eq!(
-        configuration,
-        Err(MonitorConfigurationError::InvalidScale)
-    );
+    assert_eq!(configuration, Err(MonitorConfigurationError::InvalidScale));
 }
 
 #[test]
@@ -124,8 +103,5 @@ fn should_reject_nan_scale() {
         None,
     );
 
-    assert_eq!(
-        configuration,
-        Err(MonitorConfigurationError::InvalidScale)
-    );
-} 
+    assert_eq!(configuration, Err(MonitorConfigurationError::InvalidScale));
+}

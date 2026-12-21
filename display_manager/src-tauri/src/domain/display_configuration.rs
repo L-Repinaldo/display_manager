@@ -1,4 +1,3 @@
-
 use crate::domain::monitor_configuration::MonitorConfiguration;
 use std::collections::HashSet;
 

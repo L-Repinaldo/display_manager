@@ -12,10 +12,7 @@ pub enum DisplayModeError {
 }
 
 impl DisplayMode {
-    pub fn new(
-        resolution: Resolution,
-        refresh_rate: f64,
-    ) -> Result<Self, DisplayModeError> {
+    pub fn new(resolution: Resolution, refresh_rate: f64) -> Result<Self, DisplayModeError> {
         if refresh_rate <= 0.0 || !refresh_rate.is_finite() {
             return Err(DisplayModeError::InvalidRefreshRate);
         }

@@ -1,4 +1,3 @@
-
 use super::*;
 use crate::domain::monitor::Monitor;
 use crate::domain::resolution::Resolution;
@@ -169,8 +168,7 @@ fn should_deduplicate_available_resolutions() {
 
 #[test]
 fn should_parse_valid_mode_resolution() {
-    let result =
-        HyprlandDisplayBackend::parse_mode_resolution("1920x1080@60.00Hz");
+    let result = HyprlandDisplayBackend::parse_mode_resolution("1920x1080@60.00Hz");
 
     assert_eq!(result, Some(Resolution::new(1920, 1080).unwrap()));
 }

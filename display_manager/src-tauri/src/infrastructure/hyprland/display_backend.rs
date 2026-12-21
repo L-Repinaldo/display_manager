@@ -1,10 +1,6 @@
-
 use std::process::Command;
 
-use crate::application::ports::display_backend::{
-    DisplayBackend,
-    DisplayBackendError,
-};
+use crate::application::ports::display_backend::{DisplayBackend, DisplayBackendError};
 use crate::domain::display_configuration::DisplayConfiguration;
 use crate::domain::monitor::Monitor;
 use crate::domain::resolution::Resolution;
@@ -23,9 +19,7 @@ impl HyprlandDisplayBackend {
             .args(args)
             .output()
             .map_err(|error| {
-                DisplayBackendError::new(format!(
-                    "Failed to execute hyprctl: {error}"
-                ))
+                DisplayBackendError::new(format!("Failed to execute hyprctl: {error}"))
             })?;
 
         if !output.status.success() {
@@ -34,40 +28,26 @@ impl HyprlandDisplayBackend {
             ));
         }
 
-        String::from_utf8(output.stdout).map_err(|error| {
-            DisplayBackendError::new(format!(
-                "Invalid UTF-8 response: {error}"
-            ))
-        })
+        String::from_utf8(output.stdout)
+            .map_err(|error| DisplayBackendError::new(format!("Invalid UTF-8 response: {error}")))
     }
 
     fn parse_monitors(&self, json: &str) -> Result<Vec<Monitor>, DisplayBackendError> {
-        let monitors: Vec<HyprlandMonitor> =
-            serde_json::from_str(json).map_err(|error| {
-                DisplayBackendError::new(format!(
-                    "Failed to parse Hyprland monitors: {error}"
-                ))
-            })?;
+        let monitors: Vec<HyprlandMonitor> = serde_json::from_str(json).map_err(|error| {
+            DisplayBackendError::new(format!("Failed to parse Hyprland monitors: {error}"))
+        })?;
 
-        monitors
-            .into_iter()
-            .map(Self::convert_monitor)
-            .collect()
+        monitors.into_iter().map(Self::convert_monitor).collect()
     }
 
-    fn convert_monitor(
-        monitor: HyprlandMonitor,
-    ) -> Result<Monitor, DisplayBackendError> {
+    fn convert_monitor(monitor: HyprlandMonitor) -> Result<Monitor, DisplayBackendError> {
         let enabled = !monitor.disabled;
 
         let resolution = if enabled {
             Some(
-                Resolution::new(monitor.width, monitor.height)
-                    .map_err(|error| {
-                        DisplayBackendError::new(format!(
-                            "Invalid monitor resolution: {error:?}"
-                        ))
-                    })?,
+                Resolution::new(monitor.width, monitor.height).map_err(|error| {
+                    DisplayBackendError::new(format!("Invalid monitor resolution: {error:?}"))
+                })?,
             )
         } else {
             None
@@ -93,11 +73,7 @@ impl HyprlandDisplayBackend {
             monitor.refresh_rate,
             monitor.scale,
         )
-        .map_err(|error| {
-            DisplayBackendError::new(format!(
-                "Invalid monitor data: {error:?}"
-            ))
-        })
+        .map_err(|error| DisplayBackendError::new(format!("Invalid monitor data: {error:?}")))
     }
 
     fn parse_mode_resolution(mode: &str) -> Option<Resolution> {
@@ -119,9 +95,7 @@ impl DisplayBackend for HyprlandDisplayBackend {
         self.parse_monitors(&output)
     }
 
-    fn get_configuration(
-        &self,
-    ) -> Result<DisplayConfiguration, DisplayBackendError> {
+    fn get_configuration(&self) -> Result<DisplayConfiguration, DisplayBackendError> {
         Err(DisplayBackendError::new(
             "Get configuration is not implemented yet",
         ))

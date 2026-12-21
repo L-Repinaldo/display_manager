@@ -1,4 +1,3 @@
-
 use super::*;
 use crate::domain::display_mode::DisplayMode;
 use crate::domain::display_position::DisplayPosition;
@@ -44,8 +43,7 @@ fn should_create_valid_display_configuration() {
 
 #[test]
 fn should_reject_empty_configuration() {
-    let configuration =
-        DisplayConfiguration::new(vec![], "HDMI-A-1".to_string());
+    let configuration = DisplayConfiguration::new(vec![], "HDMI-A-1".to_string());
 
     assert_eq!(
         configuration,
@@ -87,10 +85,8 @@ fn should_reject_configuration_without_enabled_monitors() {
 
 #[test]
 fn should_reject_nonexistent_primary_monitor() {
-    let configuration = DisplayConfiguration::new(
-        vec![valid_monitor("HDMI-A-1", true)],
-        "DP-1".to_string(),
-    );
+    let configuration =
+        DisplayConfiguration::new(vec![valid_monitor("HDMI-A-1", true)], "DP-1".to_string());
 
     assert_eq!(
         configuration,
