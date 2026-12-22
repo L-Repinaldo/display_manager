@@ -8,6 +8,8 @@ pub struct MonitorConfiguration {
     mode: Option<DisplayMode>,
     scale: Option<f64>,
     position: Option<DisplayPosition>,
+    transform: u8,
+    mirror_of: Option<String>,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -16,6 +18,8 @@ pub enum MonitorConfigurationError {
     EnabledWithoutMode,
     DisabledWithMode,
     InvalidScale,
+    InvalidTransform,
+    InvalidMirrorTarget,
 }
 
 impl MonitorConfiguration {
@@ -25,6 +29,18 @@ impl MonitorConfiguration {
         mode: Option<DisplayMode>,
         scale: Option<f64>,
         position: Option<DisplayPosition>,
+    ) -> Result<Self, MonitorConfigurationError> {
+        Self::with_layout(monitor_id, enabled, mode, scale, position, 0, None)
+    }
+
+    pub fn with_layout(
+        monitor_id: String,
+        enabled: bool,
+        mode: Option<DisplayMode>,
+        scale: Option<f64>,
+        position: Option<DisplayPosition>,
+        transform: u8,
+        mirror_of: Option<String>,
     ) -> Result<Self, MonitorConfigurationError> {
         if monitor_id.trim().is_empty() {
             return Err(MonitorConfigurationError::InvalidMonitorID);
@@ -38,10 +54,22 @@ impl MonitorConfiguration {
             return Err(MonitorConfigurationError::DisabledWithMode);
         }
 
-        if let Some(scale) = scale {
-            if scale <= 0.0 || !scale.is_finite() {
+        if let Some(scale) = scale
+            && (scale <= 0.0 || !scale.is_finite()) {
                 return Err(MonitorConfigurationError::InvalidScale);
-            }
+        }
+
+        if transform > 7 {
+            return Err(MonitorConfigurationError::InvalidTransform);
+        }
+        if mirror_of.as_deref() == Some(monitor_id.as_str()) {
+            return Err(MonitorConfigurationError::InvalidMirrorTarget);
+        }
+        if mirror_of.is_some() && !enabled {
+            return Err(MonitorConfigurationError::InvalidMirrorTarget);
+        }
+        if mirror_of.as_ref().is_some_and(|target| target.trim().is_empty()) {
+            return Err(MonitorConfigurationError::InvalidMirrorTarget);
         }
 
         Ok(Self {
@@ -50,6 +78,8 @@ impl MonitorConfiguration {
             mode,
             scale,
             position,
+            transform,
+            mirror_of,
         })
     }
 
@@ -72,6 +102,10 @@ impl MonitorConfiguration {
     pub fn position(&self) -> Option<DisplayPosition> {
         self.position
     }
+
+    pub fn transform(&self) -> u8 { self.transform }
+
+    pub fn mirror_of(&self) -> Option<&str> { self.mirror_of.as_deref() }
 }
 
 #[cfg(test)]

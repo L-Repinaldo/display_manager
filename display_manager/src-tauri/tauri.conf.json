@@ -12,9 +12,16 @@
   "app": {
     "windows": [
       {
-        "title": "display_manager",
-        "width": 800,
-        "height": 600
+        "label": "main",
+        "title": "Display Manager",
+        "width": 720,
+        "height": 560,
+        "minWidth": 600,
+        "minHeight": 450,
+        "resizable": false,
+        "center": true,
+        "decorations": true,
+        "alwaysOnTop": true
       }
     ],
     "security": {

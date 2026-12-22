@@ -23,8 +23,7 @@ impl Resolution {
     }
 
     pub fn aspect_ratio(&self) -> f64 {
-        let ratio = self.width as f64 / self.height as f64;
-        return ratio;
+        self.width as f64 / self.height as f64
     }
 
     pub(crate) fn width(&self) -> u32 {

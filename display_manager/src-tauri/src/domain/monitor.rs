@@ -25,6 +25,7 @@ pub enum MonitorError {
 }
 
 impl Monitor {
+    #[allow(clippy::too_many_arguments)]
     pub fn new(
         id: String,
         name: Option<String>,
@@ -57,21 +58,19 @@ impl Monitor {
 
         if !available_resolutions.is_empty()
             && resolution.is_some()
-            && !available_resolutions.contains(&resolution.clone().unwrap())
+            && !available_resolutions.contains(&resolution.unwrap())
         {
             return Err(MonitorError::ResolutionNotAvailable);
         }
 
-        if let Some(rate) = refresh_rate {
-            if !(rate > 0.0 && rate.is_finite()) {
+        if let Some(rate) = refresh_rate
+            && !(rate > 0.0 && rate.is_finite()) {
                 return Err(MonitorError::InvalidRefreshRate);
-            }
         }
 
-        if let Some(scale) = scale {
-            if !(scale > 0.0 && scale.is_finite()) {
+        if let Some(scale) = scale
+            && !(scale > 0.0 && scale.is_finite()) {
                 return Err(MonitorError::InvalidScale);
-            }
         }
 
         Ok(Self {

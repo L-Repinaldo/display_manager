@@ -1,6 +1,11 @@
 use crate::application::use_cases::list_monitors;
+use crate::application::use_cases::apply_configuration;
+use crate::domain::display_configuration::DisplayConfiguration;
 use crate::infrastructure::hyprland::display_backend::HyprlandDisplayBackend;
-use crate::presentation::dto::monitor_dto::MonitorDto;
+use crate::presentation::dto::monitor_dto::{
+    DisplayConfigurationDto,
+    MonitorDto,
+};
 
 #[tauri::command]
 pub fn list_monitors() -> Result<Vec<MonitorDto>, String> {
@@ -9,4 +14,18 @@ pub fn list_monitors() -> Result<Vec<MonitorDto>, String> {
     let monitors = list_monitors::execute(&backend).map_err(|error| error.message)?;
 
     Ok(monitors.iter().map(MonitorDto::from).collect())
+}
+
+
+#[tauri::command]
+pub fn apply_monitor_configuration(
+    configuration: DisplayConfigurationDto,
+) -> Result<(), String> {
+    let configuration: DisplayConfiguration = configuration
+        .try_into()?;
+
+    let backend = HyprlandDisplayBackend::new();
+
+    apply_configuration::execute(&backend, &configuration)
+        .map_err(|error| error.message)
 }

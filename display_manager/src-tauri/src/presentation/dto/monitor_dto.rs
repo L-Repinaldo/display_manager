@@ -32,6 +32,47 @@ pub struct MonitorDto {
     scale: Option<f64>,
 }
 
+#[derive(Debug, Clone, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MonitorConfigurationDto {
+    pub monitor_id: String,
+    pub enabled: bool,
+    pub width: Option<u32>,
+    pub height: Option<u32>,
+    pub refresh_rate: Option<f64>,
+    pub scale: Option<f64>,
+    pub x: Option<i32>,
+    pub y: Option<i32>,
+    #[serde(default)]
+    pub transform: u8,
+    pub mirror_of: Option<String>,
+}
+
+#[derive(Debug, Clone, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DisplayConfigurationDto {
+    pub monitors: Vec<MonitorConfigurationDto>,
+    pub primary_monitor_id: String,
+}
+
+impl TryFrom<DisplayConfigurationDto> for crate::domain::display_configuration::DisplayConfiguration {
+    type Error = String;
+    fn try_from(dto: DisplayConfigurationDto) -> Result<Self, Self::Error> {
+        use crate::domain::{display_mode::DisplayMode, display_position::DisplayPosition, monitor_configuration::MonitorConfiguration, resolution::Resolution};
+        let mut monitors = Vec::new();
+        for item in dto.monitors {
+            let mode = match (item.width, item.height, item.refresh_rate) {
+                (Some(w), Some(h), Some(rate)) => Some(DisplayMode::new(Resolution::new(w,h).map_err(|e| format!("Invalid resolution: {e:?}"))?, rate).map_err(|e| format!("Invalid refresh rate: {e:?}"))?),
+                (None, None, None) if !item.enabled => None,
+                _ => return Err(format!("Incomplete mode for {}", item.monitor_id)),
+            };
+            let position = match (item.x, item.y) { (Some(x),Some(y)) => Some(DisplayPosition::new(x,y)), (None,None) => None, _ => return Err("Position requires both x and y".into()) };
+            monitors.push(MonitorConfiguration::with_layout(item.monitor_id,item.enabled,mode,item.scale,position,item.transform,item.mirror_of).map_err(|e| format!("Invalid monitor configuration: {e:?}"))?);
+        }
+        crate::domain::display_configuration::DisplayConfiguration::new(monitors,dto.primary_monitor_id).map_err(|e| format!("Invalid display configuration: {e:?}"))
+    }
+}
+
 impl From<&Monitor> for MonitorDto {
     fn from(monitor: &Monitor) -> Self {
         Self {
