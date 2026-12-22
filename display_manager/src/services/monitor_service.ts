@@ -8,6 +8,10 @@ export async function listMonitors(): Promise<Monitor[]> {
   return invoke<Monitor[]>("list_monitors");
 }
 
+export async function getConfiguration(): Promise<DisplayConfiguration> {
+  return invoke<DisplayConfiguration>("get_configuration");
+}
+
 export async function applyConfiguration(
   configuration: DisplayConfiguration
 ): Promise<void> {

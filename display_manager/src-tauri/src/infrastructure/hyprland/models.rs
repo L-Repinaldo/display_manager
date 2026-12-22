@@ -10,6 +10,16 @@ pub struct HyprlandMonitor {
     pub refresh_rate: Option<f64>,
     pub scale: Option<f64>,
     #[serde(default)]
+    pub x: i32,
+    #[serde(default)]
+    pub y: i32,
+    #[serde(default)]
+    pub transform: u8,
+    #[serde(default)]
+    pub mirror_of: Option<String>,
+    #[serde(default)]
+    pub focused: bool,
+    #[serde(default)]
     pub disabled: bool,
     #[serde(default)]
     pub available_modes: Vec<String>,

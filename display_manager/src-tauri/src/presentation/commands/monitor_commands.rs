@@ -8,6 +8,14 @@ use crate::presentation::dto::monitor_dto::{
 };
 
 #[tauri::command]
+pub fn get_configuration() -> Result<DisplayConfigurationDto, String> {
+    use crate::application::ports::display_backend::DisplayBackend;
+    let backend = HyprlandDisplayBackend::new();
+    let configuration = backend.get_configuration().map_err(|error| error.message)?;
+    Ok(DisplayConfigurationDto::from(&configuration))
+}
+
+#[tauri::command]
 pub fn list_monitors() -> Result<Vec<MonitorDto>, String> {
     let backend = HyprlandDisplayBackend::new();
 
@@ -26,6 +34,7 @@ pub fn apply_monitor_configuration(
 
     let backend = HyprlandDisplayBackend::new();
 
-    apply_configuration::execute(&backend, &configuration)
+    let writer = crate::infrastructure::persistence::lua_configuration_writer::LuaConfigurationWriter::default();
+    apply_configuration::execute(&backend, &writer, &configuration)
         .map_err(|error| error.message)
 }

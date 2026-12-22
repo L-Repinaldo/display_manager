@@ -32,7 +32,7 @@ pub struct MonitorDto {
     scale: Option<f64>,
 }
 
-#[derive(Debug, Clone, serde::Deserialize)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct MonitorConfigurationDto {
     pub monitor_id: String,
@@ -48,11 +48,28 @@ pub struct MonitorConfigurationDto {
     pub mirror_of: Option<String>,
 }
 
-#[derive(Debug, Clone, serde::Deserialize)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DisplayConfigurationDto {
     pub monitors: Vec<MonitorConfigurationDto>,
     pub primary_monitor_id: String,
+}
+
+impl From<&crate::domain::display_configuration::DisplayConfiguration> for DisplayConfigurationDto {
+    fn from(configuration: &crate::domain::display_configuration::DisplayConfiguration) -> Self {
+        let monitors = configuration.monitors().iter().map(|monitor| {
+            let mode = monitor.mode();
+            let position = monitor.position();
+            MonitorConfigurationDto {
+                monitor_id: monitor.monitor_id().to_owned(), enabled: monitor.enabled(),
+                width: mode.map(|m| m.resolution().width()), height: mode.map(|m| m.resolution().height()),
+                refresh_rate: mode.map(|m| m.refresh_rate()), scale: monitor.scale(),
+                x: position.map(|p| p.x()), y: position.map(|p| p.y()), transform: monitor.transform(),
+                mirror_of: monitor.mirror_of().map(str::to_owned),
+            }
+        }).collect();
+        Self { monitors, primary_monitor_id: configuration.primary_monitor_id().to_owned() }
+    }
 }
 
 impl TryFrom<DisplayConfigurationDto> for crate::domain::display_configuration::DisplayConfiguration {

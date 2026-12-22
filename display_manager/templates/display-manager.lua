@@ -1,0 +1,4 @@
+-- Generic Display Manager bootstrap; no hardware-specific monitor is assumed.
+-- The application replaces this file when a configuration is applied.
+-- In hyprland.lua, after the `hl` DSL is initialized, load it with:
+-- dofile((os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/hypr/scripts/display-manager.lua")
