@@ -8,6 +8,14 @@
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 360px; background: #11140f; }
 button { font: inherit; cursor: pointer; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #39ff14; outline-offset: 3px; }
+.monitor-select { width:100%; display:flex; align-items:center; gap:14px; text-align:left; color:inherit; }
+.monitor-select.source { border-color:#39ff14; background:#202b1c; }
+.monitor-select strong { display:block; color:#dbe4d5; font:600 14px "Space Grotesk", sans-serif; }
+.monitor-select small { display:block; margin-top:5px; color:#74816d; font-size:10px; }
+.monitor-mark { color:#39ff14; font-size:22px; }
+.monitor-state { margin-left:auto; color:#74816d; font-size:9px; letter-spacing:1px; }
+.source-hint { color:#9ba895; font-size:11px; margin:0 0 12px; }
 
 .app {
   width: 100%;

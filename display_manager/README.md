@@ -16,7 +16,11 @@ bash scripts/test-display-mode.sh
 
 ## Uso
 
-O Bash consulta `hyprctl -j monitors all`; Rust valida o JSON e entrega identificadores, conexão, resolução e frequência ao React. Selecione Extend ou Mirror, escolha a origem no Mirror e informe o caminho do arquivo de saída. O Bash valida os monitores, gera Lua determinístico usando `preferred`, `auto` e `auto` e substitui o arquivo por rename atômico. O diretório de saída precisa existir. O caminho inicial é `display-manager.lua` no diretório de trabalho do aplicativo.
+Instale o executável e `display-mode.sh` juntos em `~/hypr/scripts/`. O backend obtém o caminho do próprio executável e usa esse diretório para localizar o script e gravar `display-manager.lua`; o diretório de trabalho não importa. O script precisa ter permissão de execução.
+
+O Bash consulta `hyprctl -j monitors all`; Rust entrega identificadores, conexão, resolução e frequência ao React. Selecione Extend ou Mirror e a origem. O Bash gera Lua determinístico usando `preferred`, `auto` e `auto`, substituindo o arquivo por rename atômico. Após a geração, Rust executa `hyprctl reload`. A geração e o reload são reportados separadamente: erro de reload inclui o caminho do arquivo já gerado e não afirma que o compositor aplicou a configuração.
+
+Atalhos: ↑/↓ ou J/K navegam pelos monitores; ←/→ alternam o modo; Enter/Espaço geram; Esc fecha a janela. Teclas são deixadas ao controle dos campos editáveis.
 
 Exemplo de integração manual na configuração Lua principal, após a DSL `hl` existir:
 
@@ -24,7 +28,7 @@ Exemplo de integração manual na configuração Lua principal, após a DSL `hl`
 dofile("/caminho/escolhido/display-manager.lua")
 ```
 
-O usuário é responsável por importar o arquivo gerado. O aplicativo não altera a configuração principal nem sincroniza o arquivo com o compositor.
+O usuário é responsável por importar o arquivo gerado. O aplicativo não altera a configuração principal nem garante que ela importe o arquivo; `hyprctl reload` só carrega a mudança se a configuração principal já importar esse arquivo.
 
 ## Testes de sessão
 
