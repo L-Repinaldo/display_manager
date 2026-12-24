@@ -84,38 +84,6 @@ impl Monitor {
             scale,
         })
     }
-
-    pub(crate) fn id(&self) -> &str {
-        &self.id
-    }
-
-    pub(crate) fn name(&self) -> Option<&str> {
-        self.name.as_deref()
-    }
-
-    pub(crate) fn connected(&self) -> bool {
-        self.connected
-    }
-
-    pub(crate) fn enabled(&self) -> bool {
-        self.enabled
-    }
-
-    pub(crate) fn resolution(&self) -> Option<&Resolution> {
-        self.resolution.as_ref()
-    }
-
-    pub(crate) fn available_resolutions(&self) -> &[Resolution] {
-        &self.available_resolutions
-    }
-
-    pub(crate) fn refresh_rate(&self) -> Option<f64> {
-        self.refresh_rate
-    }
-
-    pub(crate) fn scale(&self) -> Option<f64> {
-        self.scale
-    }
 }
 
 #[cfg(test)]

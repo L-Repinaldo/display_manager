@@ -1,21 +1,7 @@
-
 import { invoke } from "@tauri-apps/api/core";
 
-import type { Monitor } from "../types/monitor";
-import type { DisplayConfiguration } from "../types/configuration";
-
-export async function listMonitors(): Promise<Monitor[]> {
-  return invoke<Monitor[]>("list_monitors");
+export interface Monitor { id: string; connected: boolean; resolution: string | null; refreshRate: number | null }
+export async function listMonitors(): Promise<Monitor[]> { return invoke("list_monitors"); }
+export async function generateConfiguration(mode: "extend" | "mirror", source: string, outputPath: string): Promise<string> {
+  return invoke("generate_configuration", { mode, source: mode === "mirror" ? source : null, outputPath });
 }
-
-export async function getConfiguration(): Promise<DisplayConfiguration> {
-  return invoke<DisplayConfiguration>("get_configuration");
-}
-
-export async function applyConfiguration(
-  configuration: DisplayConfiguration
-): Promise<void> {
-  await invoke("apply_monitor_configuration", {
-    configuration,
-  });
-} 

@@ -26,13 +26,6 @@ impl Resolution {
         self.width as f64 / self.height as f64
     }
 
-    pub(crate) fn width(&self) -> u32 {
-        self.width
-    }
-
-    pub(crate) fn height(&self) -> u32 {
-        self.height
-    }
 }
 
 #[cfg(test)]

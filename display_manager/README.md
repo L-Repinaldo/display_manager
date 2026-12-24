@@ -1,25 +1,31 @@
-# Tauri + React + Typescript
+# Display Manager
 
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+Aplicativo Tauri 2, React/TypeScript, Rust e Bash para detectar monitores Hyprland e gerar regras Lua Extend/Mirror. Ele não aplica configurações, não chama `hyprctl eval` e não lê nem modifica `hyprland.lua`.
 
-## Recommended IDE Setup
+## Requisitos e execução
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
-
-## Hyprland integration
-
-Install the generic Lua bootstrap without replacing an existing configuration:
+Requer Hyprland com `hyprctl`, Bash, Python 3, Node.js/npm e Rust.
 
 ```sh
-./scripts/install-display-manager.sh
+npm install
+npm run tauri dev
+npm run build
+cargo test --manifest-path src-tauri/Cargo.toml
+bash scripts/test-display-mode.sh
 ```
 
-After the `hl` DSL has been initialized in `~/.config/hypr/hyprland.lua`, load the generated file with:
+## Uso
+
+O Bash consulta `hyprctl -j monitors all`; Rust valida o JSON e entrega identificadores, conexão, resolução e frequência ao React. Selecione Extend ou Mirror, escolha a origem no Mirror e informe o caminho do arquivo de saída. O Bash valida os monitores, gera Lua determinístico usando `preferred`, `auto` e `auto` e substitui o arquivo por rename atômico. O diretório de saída precisa existir. O caminho inicial é `display-manager.lua` no diretório de trabalho do aplicativo.
+
+Exemplo de integração manual na configuração Lua principal, após a DSL `hl` existir:
 
 ```lua
-dofile((os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/hypr/scripts/display-manager.lua")
+dofile("/caminho/escolhido/display-manager.lua")
 ```
 
-The application writes this file when Apply succeeds and applies the same monitor rules through `hyprctl --batch`. It never edits `hyprland.lua`; add the `dofile` line manually and remove or adjust existing `hl.monitor` rules for those outputs to avoid duplicate rules. Hyprland has no separate primary-monitor setting in its monitor rule API, so the primary ID is retained as Display Manager metadata; the active focused monitor cannot be forced by this configuration.
+O usuário é responsável por importar o arquivo gerado. O aplicativo não altera a configuração principal nem sincroniza o arquivo com o compositor.
 
-Run `npm run tauri dev` from this directory to start the desktop app. Run `cargo test` from `src-tauri` for isolated tests; tests do not change live monitor state.
+## Testes de sessão
+
+Os testes unitários Rust usam dados simulados. A detecção real requer uma sessão Hyprland; a geração usa `hyprctl` e pode ser exercitada com um mock desse comando no `PATH`.

@@ -1,7 +1,6 @@
 use super::*;
 use crate::application::ports::display_backend::DisplayBackend;
 use crate::application::ports::display_backend::DisplayBackendError;
-use crate::domain::display_configuration::DisplayConfiguration;
 use crate::domain::monitor::Monitor;
 use crate::domain::resolution::Resolution;
 
@@ -19,16 +18,6 @@ impl DisplayBackend for MockDisplayBackend {
         Ok(self.monitors.clone())
     }
 
-    fn get_configuration(&self) -> Result<DisplayConfiguration, DisplayBackendError> {
-        unimplemented!()
-    }
-
-    fn apply_configuration(
-        &self,
-        _configuration: &DisplayConfiguration,
-    ) -> Result<(), DisplayBackendError> {
-        unimplemented!()
-    }
 }
 
 fn valid_monitor() -> Monitor {

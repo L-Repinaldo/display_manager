@@ -9,8 +9,7 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
             presentation::commands::monitor_commands::list_monitors,
-            presentation::commands::monitor_commands::apply_monitor_configuration,
-            presentation::commands::monitor_commands::get_configuration
+            presentation::commands::monitor_commands::generate_configuration
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

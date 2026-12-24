@@ -165,23 +165,3 @@ fn should_deduplicate_available_resolutions() {
 
     assert_eq!(monitors[0], expected);
 }
-
-#[test]
-fn should_parse_valid_mode_resolution() {
-    let result = HyprlandDisplayBackend::parse_mode_resolution("1920x1080@60.00Hz");
-
-    assert_eq!(result, Some(Resolution::new(1920, 1080).unwrap()));
-}
-
-#[test]
-fn should_reject_invalid_mode_resolution() {
-    assert_eq!(
-        HyprlandDisplayBackend::parse_mode_resolution("invalid-mode"),
-        None
-    );
-
-    assert_eq!(
-        HyprlandDisplayBackend::parse_mode_resolution("1920x0@60Hz"),
-        None
-    );
-}
